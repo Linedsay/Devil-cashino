@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Demo Casino</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>🎰 My Casino Demo</h1>
+  <button onclick="login()">Login</button>
+</header>
+
+<section class="balance">
+  Balance: <span id="money">1000</span> Coins
+</section>
+
+<section class="games">
+  <div class="card">
+    <h2>Slot Game</h2>
+    <button onclick="playSlot()">Play</button>
+  </div>
+
+  <div class="card">
+    <h2>Dice Game</h2>
+    <button onclick="rollDice()">Roll</button>
+  </div>
+</section>
+
+<script>
+let money = 1000;
+
+function update() {
+  document.getElementById("money").innerText = money;
+}
+
+function playSlot() {
+  let win = Math.random() > 0.5;
+  if(win){
+    money += 100;
+    alert("You Win +100!");
+  } else {
+    money -= 50;
+    alert("You Lose -50!");
+  }
+  update();
+}
+
+function rollDice() {
+  let roll = Math.floor(Math.random()*6)+1;
+  if(roll > 3){
+    money += 50;
+    alert("Dice: " + roll + " You Win!");
+  } else {
+    money -= 30;
+    alert("Dice: " + roll + " You Lose!");
+  }
+  update();
+}
+
+function login(){
+  alert("Demo login only");
+}
+
+update();
+</script>
+
+</body>
+</html>
